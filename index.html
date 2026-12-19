@@ -29,8 +29,8 @@
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
 }
 * { box-sizing: border-box; }
-html, body { overflow-x: hidden; }
-html { background: var(--bg); scroll-behavior: smooth; }
+html { overflow-x: hidden; background: var(--bg); scroll-behavior: smooth; }
+section[id], .dark[id] { scroll-margin-top: 40px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
 /* butiran halus di latar (gaya kertas), sangat tipis */
 body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .35;
@@ -42,7 +42,7 @@ a { color: inherit; }
 
 /* ---------- navigasi lengket, tembus pandang (Mercury / Linear) */
 .navbar { position: sticky; top: 0; z-index: 20; transition: background .25s, border-color .25s; border-bottom: 1px solid transparent; }
-.navbar.solid { background: rgba(237,234,228,.78); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border-bottom-color: var(--line); }
+.navbar.solid { background: rgba(237,234,228,.92); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border-bottom-color: var(--line); }
 .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 72px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .tile { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 11px; background: var(--burgundy); }
@@ -65,7 +65,7 @@ a { color: inherit; }
 .links .btn { color: var(--paper); padding: 9px 18px; }
 
 /* ---------- pembuka: maket mengambang berlapis (Stripe) */
-.top { position: relative; margin-top: -72px; padding-top: 72px; }
+.top { position: relative; margin-top: -72px; padding-top: 72px; overflow-x: clip; }
 .ribbon { position: absolute; right: -170px; top: -90px; width: 720px; height: 720px; pointer-events: none;
           -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 92%); mask-image: linear-gradient(to bottom, #000 45%, transparent 92%); }
 .hero { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding: 64px 0 56px; }
@@ -403,7 +403,7 @@ h1 { font-size: 68px; }
       <div class="big"><div class="k" id="pk">First TP winrate · live</div><div class="v" id="pwr">–</div><div class="note" id="pwn">Loading live results…</div></div>
       <div><div class="k">Live trades</div><div class="v" id="pn">–</div><div class="note">published, none hidden</div></div>
       <div><div class="k">Active right now</div><div class="v" id="pa">–</div><div class="note">visible to members only</div></div>
-      <div><div class="k">Track record</div><div class="v" style="font-size:22px;margin-top:18px"><a href="/performance/" style="color:var(--burgundy)">Check every trade →</a></div><div class="note">nothing deleted, nothing edited</div></div>
+      <div><div class="k">Track record</div><div class="v" style="font-size:22px;margin-top:18px"><a href="/performance/" style="color:var(--burgundy);white-space:nowrap">All results →</a></div><div class="note">nothing deleted, nothing edited</div></div>
     </div>
   </div>
 </div>
