@@ -157,13 +157,14 @@ h2 { font: 500 46px/1.06 var(--serif); margin: 0 0 14px; letter-spacing: -.01em;
 .icon svg { width: 20px; height: 20px; }
 
 /* ---------- harga */
-.founding { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin: -14px 0 30px; font-size: 14px; color: var(--muted); }
+.founding { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 46px; font-size: 14px; color: var(--muted); }
 .founding b { color: var(--brass-ink); font-weight: 500; letter-spacing: .06em; background: var(--brass-soft); border: 1px solid rgba(201,162,39,.4); padding: 5px 12px; border-radius: 999px; }
-.center { text-align: center; } .center h2, .center .intro { margin-left: auto; margin-right: auto; }
+.center { text-align: center; } .center h2, .center .intro { margin-left: auto; margin-right: auto; } #pricing h2 { text-wrap: balance; }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
 .plan-c { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 30px 28px 28px; }
 .plan-c.rec { background: var(--night); color: var(--paper); border-color: var(--night); box-shadow: 0 40px 70px -36px rgba(42,6,6,.85); transform: translateY(-10px); }
-.badge { position: absolute; top: 18px; right: 18px; background: var(--brass); color: var(--night); font: 500 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; }
+/* label duduk di tepi atas kartu, jadi tak pernah menimpa nama pass di lebar layar mana pun */
+.badge { position: absolute; top: 0; right: 22px; transform: translateY(-50%); white-space: nowrap; background: var(--brass); color: var(--night); font: 500 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; }
 .pname { font: 500 13px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .rec .pname { color: rgba(232,229,223,.7); }
 .price { display: flex; align-items: baseline; gap: 10px; margin: 16px 0 2px; }
@@ -182,6 +183,12 @@ h2 { font: 500 46px/1.06 var(--serif); margin: 0 0 14px; letter-spacing: -.01em;
 .feat li.plus { font-weight: 500; }
 .plan-c .btn { width: 100%; }
 .paynote { color: var(--muted); font-size: 13px; margin-top: 22px; text-align: center; }
+.baru { margin: 34px 0 0; text-align: center; }
+.baru a { display: inline-block; padding: 13px 24px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 16px; line-height: 1.35; }
+.baru a:hover { border-color: var(--brass); }
+.baru a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.baru b { font-weight: 500; color: var(--burgundy); }
+.baru + .paynote { margin-top: 18px; }
 
 /* ---------- FAQ */
 .faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; }
@@ -256,17 +263,19 @@ h1 { font-size: 68px; }
 .pill-lock svg { width: 14px; height: 14px; }
 .mask { display: inline-block; width: 74px; height: 12px; border-radius: 4px; vertical-align: middle; background: repeating-linear-gradient(90deg, rgba(35,22,22,.16) 0 6px, rgba(35,22,22,.08) 6px 10px); }
 .lv .tp .mask, .mask.g { background: repeating-linear-gradient(90deg, rgba(29,122,76,.30) 0 6px, rgba(29,122,76,.14) 6px 10px); }
-.signal .foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--faint); }
+.signal .foot { margin: 12px 0 0; flex-wrap: nowrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--faint); }
 .signal .foot b { color: var(--burgundy); font-weight: 500; }
 /* hero: dua kartu sama (LONG + SHORT), tautan Results di kalimat kedua, grafik lebih buram */
 .sub a { color: var(--burgundy); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.signal { width: 262px; z-index: 3; }
+/* kedua kartu boleh bersinggungan 12px saja (= ruang kosong di tepi kartu), jadi tulisannya tak pernah terpotong */
+.signal { width: min(262px, calc(50% + 6px)); z-index: 3; }
 .signal.s2 { left: auto; right: 0; bottom: 122px; z-index: 2; border-left-color: var(--down); }
 .side.short { background: rgba(178,58,46,.12); color: var(--down); }
 .shot::after { -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
 .shot .veil { align-items: flex-start; padding-top: 6%; }
+@media (max-width: 960px) { .stage { height: 440px; } }
 @media (max-width: 620px) {
-  .signal { width: 190px; padding: 14px 15px; } .signal.s2 { bottom: 96px; } .signal .foot { display: none; }
+  .stage { height: 400px; } .signal { width: 190px; padding: 14px 15px; } .signal.s2 { bottom: 150px; } .signal .foot { display: none; }
   .signal .pair { font-size: 16px; } .mask { width: 52px; }
 }
 
@@ -281,9 +290,21 @@ h1 { font-size: 68px; }
 .ins .lk svg { width: 13px; height: 13px; }
 .ins h3 { font: 500 28px/1.15 var(--serif); margin: 14px 0 10px; color: var(--paper); }
 .ins p { color: rgba(232,229,223,.68); margin: 0; font-size: 15px; }
-.ins .ghostline { margin-top: 18px; display: grid; gap: 7px; }
-.ins .ghostline i { display: block; height: 9px; border-radius: 4px; background: rgba(232,229,223,.10); }
-.ins .ghostline i:nth-child(2) { width: 82%; } .ins .ghostline i:nth-child(3) { width: 64%; }
+/* gambar garis tipis: satu cerita harga, tiap kartu menyorot satu angka (pola Linear / Mercury: garis punya arti, tepi memudar) */
+.ins { display: flex; flex-direction: column; }
+.ins h3 { text-wrap: balance; }
+.ins .lk { align-self: flex-start; }
+.ins .gr { display: block; width: calc(100% + 52px); margin: auto -26px -26px; padding-top: 22px; height: auto; fill: none; stroke-linecap: round; stroke-linejoin: round;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 80%, transparent); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 80%, transparent); }
+.gr .jl { stroke: rgba(232,229,223,.78); stroke-width: 1.7; } .gr .lalu { stroke: rgba(232,229,223,.26); stroke-width: 1.4; }
+.gr .lv0 { stroke: rgba(232,229,223,.16); stroke-width: 1; }
+.gr .lvx { stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 3 5; opacity: .8; }
+.gr .ttk { fill: currentColor; } .gr .sinar { fill: currentColor; opacity: .16; }
+.gr.masuk { color: var(--brass); } .gr.henti { color: #E08B7E; } .gr.untung { color: #7CC7A0; }
+@media (min-width: 621px) and (max-width: 960px) {
+  .ins { display: grid; grid-template-columns: 1fr 300px; column-gap: 20px; align-content: center; }
+  .ins .gr { grid-column: 2; grid-row: 1 / 4; width: 100%; margin: 0; padding: 0; align-self: center; }
+}
 .dark h2 em { font-style: italic; color: var(--brass); }
 .ins-cta { margin-top: 30px; }
 
@@ -300,7 +321,7 @@ h1 { font-size: 68px; }
 .recent .more a { color: var(--burgundy); font-weight: 500; }
 
 /* empat paket: 6 bulan = Recommended (gelap, terpilih), 12 bulan = Best value (garis kuningan) */
-.plans.p4 { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.plans.p4 { grid-template-columns: repeat(4, 1fr); gap: 30px 14px; }
 .p4 .plan-c { padding: 28px 22px 24px; }
 .p4 .price .now { font-size: 50px; }
 /* 12 bulan: burgundy + badge kuningan (6 bulan tetap paling menonjol: lebih gelap & terangkat) */
@@ -330,6 +351,9 @@ h1 { font-size: 68px; }
   .recent th, .recent td { padding: 12px 12px; }
   .strip span { padding: 4px 10px; }
 }
+/* judul hero selalu tepat dua baris */
+@media (min-width: 961px) and (max-width: 1023px) { h1 { font-size: 60px; } }
+@media (max-width: 359px) { h1 { font-size: 38px; } }
 </style>
 </head>
 <body>
@@ -363,7 +387,7 @@ h1 { font-size: 68px; }
     <div class="hero">
       <div class="rv">
         <span class="eyebrow"><span class="dot"></span><span id="aktif">Live since 7 Oct 2026</span></span>
-        <h1>Up or down, <em>we trade both ways.</em></h1>
+        <h1>Up or down, <br><em>we trade both ways.</em></h1>
         <p class="sub">Every trade is published after it closes, wins and losses alike. <a href="/performance/">See every result →</a></p>
         <div class="cta">
           <a class="btn solid" href="#pricing">Become a member</a>
@@ -418,19 +442,19 @@ h1 { font-size: 68px; }
         <span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>The entry</span>
         <h3>Where to get in.</h3>
         <p>Placed in advance, so you never chase a move.</p>
-        <div class="ghostline"><i></i><i></i><i></i></div>
+        <svg class="gr masuk" viewBox="0 0 320 128" aria-hidden="true"><path class="lvx" d="M0 64H320"/><path class="jl" d="M0 36C16 22 30 20 46 32S72 52 92 42S128 44 150 64"/><circle class="sinar" cx="150" cy="64" r="10"/><circle class="ttk" cx="150" cy="64" r="4"/></svg>
       </div>
       <div class="ins">
         <span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>The stop loss</span>
-        <h3>Where to get out if it's wrong.</h3>
+        <h3>Where to get&nbsp;out if&nbsp;it's wrong.</h3>
         <p>Known before you enter, so the risk is never a surprise.</p>
-        <div class="ghostline"><i></i><i></i><i></i></div>
+        <svg class="gr henti" viewBox="0 0 320 128" aria-hidden="true"><path class="lv0" d="M0 64H320"/><path class="lvx" d="M0 106H320"/><path class="lalu" d="M0 36C16 22 30 20 46 32S72 52 92 42S128 44 150 64"/><path class="jl" d="M150 64C164 76 176 72 190 82S216 86 240 106"/><circle class="sinar" cx="240" cy="106" r="10"/><circle class="ttk" cx="240" cy="106" r="4"/></svg>
       </div>
       <div class="ins">
         <span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>The take profit</span>
         <h3>Where to get paid.</h3>
         <p>Set from the start, so you never guess when to close.</p>
-        <div class="ghostline"><i></i><i></i><i></i></div>
+        <svg class="gr untung" viewBox="0 0 320 128" aria-hidden="true"><path class="lv0" d="M0 64H320"/><path class="lvx" d="M0 22H320"/><path class="lalu" d="M0 36C16 22 30 20 46 32S72 52 92 42S128 44 150 64"/><path class="jl" d="M150 64C162 74 174 76 186 64S208 42 222 48S240 38 254 22"/><circle class="sinar" cx="254" cy="22" r="10"/><circle class="ttk" cx="254" cy="22" r="4"/></svg>
       </div>
     </div>
     <div class="ins-cta"><a class="btn light" href="#pricing">Unlock the next trade plan</a></div>
@@ -447,7 +471,7 @@ h1 { font-size: 68px; }
 
   <section id="pricing" class="center rv">
     <div class="kicker">Pricing</div>
-    <h2>Same trade plans on every pass. Choose how long.</h2>
+    <h2>Same trade plans on every pass.<br>Choose how long.</h2>
     <div class="founding"><b>FOUNDING PRICE · UP TO 45% OFF</b><span>locked for as long as you renew · <span class="mono" id="seats">first 50 members</span></span></div>
     <div class="plans p4" style="text-align:left">
       <div class="plan-c">
@@ -485,6 +509,7 @@ h1 { font-size: 68px; }
         <a class="btn line-light" href="https://discord.gg/qnFUhffjnw" data-plan="m12">Get 12-month pass</a>
       </div>
     </div>
+    <p class="baru"><a href="/start/">New to crypto? <b>Read this first · 3 min →</b></a></p>
     <p class="paynote">Pay with USDT. Access to the private Discord is added automatically after payment.</p>
   </section>
 
@@ -503,7 +528,7 @@ h1 { font-size: 68px; }
         <details><summary>What if the market goes down?</summary>
           <p>Specter trades both ways. A falling market brings short trade plans, a rising one brings longs. You never have to guess the direction.</p></details>
         <details><summary>Do I need experience?</summary>
-          <p>No. Each trade plan is complete, and the start guide shows how to place it step by step on your exchange.</p></details>
+          <p>No. Each trade plan is complete, and the start guide shows how to place it step by step on your exchange. New to crypto? <a href="/start/">Read this 3-minute guide first</a>.</p></details>
         <details><summary>Which exchange can I use?</summary>
           <p>Any exchange with USDT perpetual futures. Prices come from Binance, so Binance matches most closely.</p></details>
         <details><summary>How do I pay?</summary>
