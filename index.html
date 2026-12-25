@@ -338,7 +338,7 @@ h1 { font-size: 68px; }
 .p4 .bv .feat li { border-top-color: rgba(232,229,223,.16); }
 .p4 .bv .feat li::before { color: var(--brass); }
 @media (max-width: 1100px) { .plans.p4 { grid-template-columns: repeat(2, 1fr); } .p4 .plan-c.rec { transform: none; order: 0; } }
-@media (max-width: 620px) { .plans.p4 { grid-template-columns: 1fr; } .p4 .plan-c.rec { order: -1; } }
+@media (max-width: 620px) { .plans.p4 { grid-template-columns: 1fr; } .p4 .plan-c[data-kartu="m6"] { order: -2; } .p4 .plan-c[data-kartu="m12"] { order: -1; } }   /* di HP: 6, 12, 1, 3 bulan */
 .how3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .how3 div { padding: 22px 24px 22px 0; display: flex; gap: 14px; align-items: baseline; }
 .how3 div + div { border-left: 1px solid var(--line); padding-left: 24px; }
