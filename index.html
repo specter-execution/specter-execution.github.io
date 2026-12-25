@@ -30,6 +30,7 @@
 * { box-sizing: border-box; }
 html { overflow-x: hidden; background: var(--bg); scroll-behavior: smooth; }
 section[id], .dark[id] { scroll-margin-top: 40px; }
+@media (min-width: 621px) { #pricing { scroll-margin-top: -20px; } #pricing.rv { transform: none !important; } }   /* berhenti tepat di judul, tombol beli ikut terlihat */
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
 /* butiran halus di latar (gaya kertas), sangat tipis */
 body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .35;
