@@ -96,7 +96,7 @@ h1 em { font-style: italic; color: var(--burgundy); }
 .toast b { font-weight: 500; color: #9FD8B6; }
 
 /* ---------- angka bukti (Ramp) */
-.proof { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+.proof { display: grid; grid-template-columns: 1.4fr 1fr 1fr; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
 .proof > div { padding: 22px 24px; }
 .proof > div + div { border-left: 1px solid var(--line); }
 .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .2em; }
@@ -227,8 +227,9 @@ footer em { font: italic 500 16px var(--serif); color: var(--burgundy); letter-s
   .stage { height: 400px; max-width: 560px; }
   h1 { font-size: 50px; }
   .proof { grid-template-columns: 1fr 1fr; }
-  .proof > div:nth-child(3) { border-left: 0; }
-  .proof > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .proof > .big { grid-column: 1 / -1; }
+  .proof > div:nth-child(2) { border-left: 0; }
+  .proof > div:nth-child(n+2) { border-top: 1px solid var(--line); }
   .split, .faq { grid-template-columns: 1fr; }
   .dark { padding: 52px 28px; }
   .bento { grid-template-columns: 1fr 1fr; }
@@ -322,6 +323,11 @@ h1 { font-size: 68px; }
 /* empat paket: 6 bulan = Recommended (gelap, terpilih), 12 bulan = Best value (garis kuningan) */
 .plans.p4 { grid-template-columns: repeat(4, 1fr); gap: 30px 14px; }
 .p4 .plan-c { padding: 28px 22px 24px; }
+/* paket yang belum dijual (Specter Assistant belum aktif). Dibuka otomatis lewat /seats, lihat aturHarga() */
+.plan-c.tutup { background: transparent; border-style: dashed; border-color: rgba(35,22,22,.24); }
+.tutup .price, .tutup .per, .tutup .save, .tutup .feat { opacity: .58; }
+.btn.soon { border-color: transparent; background: rgba(35,22,22,.07); color: var(--muted); cursor: default; }
+.badge[hidden], .founding.kosong > * { display: none; }
 .p4 .price .now { font-size: 50px; }
 /* 12 bulan: burgundy + badge kuningan (6 bulan tetap paling menonjol: lebih gelap & terangkat) */
 .p4 .plan-c.bv { background: var(--burgundy); color: var(--paper); border-color: var(--burgundy); box-shadow: 0 30px 60px -38px rgba(74,5,5,.8); }
@@ -424,9 +430,8 @@ h1 { font-size: 68px; }
 
     <div class="proof rv">
       <div class="big"><div class="k" id="pk">First TP winrate · live</div><div class="v" id="pwr">–</div><div class="note" id="pwn">Loading live results…</div></div>
-      <div><div class="k">Live trades</div><div class="v" id="pn">–</div><div class="note">published, none hidden</div></div>
       <div><div class="k">Active right now</div><div class="v" id="pa">–</div><div class="note">visible to members only</div></div>
-      <div><div class="k">Track record</div><div class="v" style="font-size:22px;margin-top:18px"><a href="/performance/" style="color:var(--burgundy);white-space:nowrap">All results →</a></div><div class="note">nothing deleted, nothing edited</div></div>
+      <div><div class="k">Track record</div><div class="v" style="font-size:22px;margin-top:18px"><a href="/performance/" style="color:var(--burgundy);white-space:nowrap">All results →</a></div><div class="note">wins and losses, nothing deleted</div></div>
     </div>
   </div>
 </div>
@@ -471,41 +476,40 @@ h1 { font-size: 68px; }
   <section id="pricing" class="center rv">
     <div class="kicker">Pricing</div>
     <h2>Same trade plans on every pass.<br>Choose how long.</h2>
-    <div class="founding"><b>FOUNDING PRICE · UP TO 45% OFF</b><span>locked for as long as you renew · <span class="mono" id="seats">first 50 members</span></span></div>
+    <div class="founding" id="promo"><b>FOUNDING PRICE · UP TO 45% OFF</b><span>locked for as long as you renew · <span class="mono" id="seats">first 25 members</span></span></div>
     <div class="plans p4" style="text-align:left">
-      <div class="plan-c">
+      <div class="plan-c" data-kartu="m1">
         <div class="pname">1-Month Pass</div>
         <div class="price"><span class="now">$29</span><s>$49</s></div>
         <div class="per">per month</div>
         <span class="save">41% off</span>
         <ul class="feat"><li>Every trade plan, with charts</li><li>Live trade updates</li><li>Start guide</li></ul>
-        <a class="btn ghost" href="https://discord.gg/qnFUhffjnw" data-plan="m1">Get 1-month pass</a>
+        <a class="btn ghost" href="#pricing" data-plan="m1">Get 1-month pass</a>
       </div>
-      <div class="plan-c">
+      <div class="plan-c rec" data-kartu="m3">
+        <span class="badge">Recommended</span>
         <div class="pname">3-Month Pass</div>
         <div class="price"><span class="now">$79</span><s>$139</s></div>
         <div class="per">about $26.30 a month</div>
         <span class="save">43% off</span>
         <ul class="feat"><li>Every trade plan, with charts</li><li>Live trade updates</li><li>Start guide</li></ul>
-        <a class="btn ghost" href="https://discord.gg/qnFUhffjnw" data-plan="m3">Get 3-month pass</a>
+        <a class="btn light" href="#pricing" data-plan="m3">Get 3-month pass</a>
       </div>
-      <div class="plan-c rec">
-        <span class="badge">Recommended</span>
+      <div class="plan-c tutup" data-kartu="m6">
         <div class="pname">6-Month Pass</div>
         <div class="price"><span class="now">$139</span><s>$239</s></div>
         <div class="per">about $23.20 a month</div>
         <span class="save">Save $100</span>
         <ul class="feat"><li>Every trade plan, with charts</li><li>Live trade updates</li><li>Start guide</li><li class="plus">Specter Assistant (AI, 24/7)</li></ul>
-        <a class="btn light" href="https://discord.gg/qnFUhffjnw" data-plan="m6">Get 6-month pass</a>
+        <a class="btn soon" aria-disabled="true" data-plan="m6">Opening soon</a>
       </div>
-      <div class="plan-c bv">
-        <span class="badge">Best value</span>
+      <div class="plan-c tutup" data-kartu="m12">
         <div class="pname">12-Month Pass</div>
         <div class="price"><span class="now">$249</span><s>$449</s></div>
         <div class="per">about $20.75 a month</div>
         <span class="save">Save $200</span>
         <ul class="feat"><li>Every trade plan, with charts</li><li>Live trade updates</li><li>Start guide</li><li class="plus">Specter Assistant (AI, 24/7)</li><li class="plus">Private 1-on-1 consultation with the founder</li></ul>
-        <a class="btn line-light" href="https://discord.gg/qnFUhffjnw" data-plan="m12">Get 12-month pass</a>
+        <a class="btn soon" aria-disabled="true" data-plan="m12">Opening soon</a>
       </div>
     </div>
     <p class="baru"><a href="/start/">New to crypto? <b>Read this first · 3 min →</b></a></p>
@@ -558,7 +562,7 @@ h1 { font-size: 68px; }
 
 <script>
 const RESULTS_URL = "/performance/results.json";
-const CHECKOUT = "";   // kosong sampai server pembayaran hidup: tombol pass ke Discord
+const CHECKOUT = "https://api.specterplan.com/checkout";   // kosong sampai server pembayaran hidup: tombol pass ke Discord
 
 // iklan: simpan click_id & utm_* dari link selama 30 hari, dikirim bersama checkout
 const UTM = ["click_id", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
@@ -572,14 +576,45 @@ const ref = () => { try { const r = JSON.parse(localStorage.getItem("specter_ref
 if (CHECKOUT) {
   document.querySelectorAll("a[data-plan]").forEach((a) => a.addEventListener("click", (ev) => {
     ev.preventDefault();
+    if (a.getAttribute("aria-disabled") === "true") return;
     const f = document.createElement("form"); f.method = "post"; f.action = CHECKOUT;
     const isi = Object.assign({ plan: a.dataset.plan }, ref());
     Object.entries(isi).forEach(([k, v]) => { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i); });
     document.body.appendChild(f); f.submit();
   }));
-  fetch(CHECKOUT.replace(/\/checkout$/, "/seats")).then((r) => r.json()).then((s) => {
-    if (s.founding_left > 0) $("seats").textContent = `${s.founding_left} of ${s.founding_total} seats left`;
-  }).catch(() => {});
+  fetch(CHECKOUT.replace(/\/checkout$/, "/seats")).then((r) => r.json()).then(aturHarga).catch(() => {});
+}
+// harga, kursi, promo, dan paket yang dibuka selalu mengikuti server pembayaran; tulisan di HTML hanya cadangan
+function aturHarga(s) {
+  const p = s.prices || {}, promo = $("promo"), k = s.campaign, uang = (x) => "$" + (Number.isInteger(x) ? x : x.toFixed(2));
+  if (s.founding_left > 0) $("seats").textContent = `${s.founding_left} of ${s.founding_total} seats left`;
+  else if (k && k.percent && k.left !== 0) {
+    promo.querySelector("b").textContent = `${k.name.toUpperCase()} · ${k.percent}% OFF`;
+    promo.querySelector("span").textContent = "ends " + new Date(k.ends * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })
+      + (k.left != null ? ` · ${k.left} left` : "");
+  } else promo.classList.add("kosong");
+  const utama = p.m6 && p.m6.open ? "m6" : "m3";
+  Object.entries(p).forEach(([n, h]) => {
+    const c = document.querySelector(`[data-kartu="${n}"]`); if (!c) return;
+    const jenis = !h.open ? "tutup" : n === utama ? "rec" : n === "m12" ? "bv" : "", bln = +n.slice(1), hemat = h.normal - h.price;
+    c.className = "plan-c " + jenis;
+    const cap = { rec: "Recommended", bv: "Best value" }[jenis];
+    let b = c.querySelector(".badge");
+    if (!b) { b = document.createElement("span"); b.className = "badge"; c.prepend(b); }
+    b.hidden = !cap; b.textContent = cap || "";
+    c.querySelector(".now").textContent = uang(h.price);
+    c.querySelector(".price s").textContent = hemat > 0 ? uang(h.normal) : "";
+    const per = h.price / bln;
+    if (bln > 1) c.querySelector(".per").textContent = `about $${(Number.isInteger(per * 4) ? per : Math.round(per * 10) / 10).toFixed(2)} a month`;
+    const sv = c.querySelector(".save");
+    sv.textContent = k && k.percent && !(s.founding_left > 0) ? `${k.percent}% off` : bln > 3 ? `Save ${uang(hemat)}` : `${Math.round(100 * hemat / h.normal)}% off`;
+    sv.style.visibility = hemat > 0 ? "" : "hidden";
+    const a = c.querySelector("[data-plan]");
+    a.className = "btn " + ({ tutup: "soon", rec: "light", bv: "line-light" }[jenis] || "ghost");
+    a.textContent = h.open ? `Get ${bln}-month pass` : "Opening soon";
+    a.setAttribute("aria-disabled", h.open ? "false" : "true");
+    if (h.open) a.href = "#pricing";
+  });
 }
 const $ = (id) => document.getElementById(id);
 const tgl = (s) => new Date(String(s).replace(" ", "T"));
@@ -605,7 +640,6 @@ fetch(RESULTS_URL, { cache: "no-cache" }).then((r) => r.json()).then((d) => {
     $("pwn").textContent = `${w} of ${l30.length} live trades, last 30 days`;
     $("pk").textContent = "First TP winrate · last 30 days";
   } else { $("pwn").textContent = "No closed live trades in the last 30 days"; }
-  $("pn").textContent = tr.length || "–";
   if (aktif != null) {
     $("pa").textContent = aktif;
     if (aktif > 0) $("aktif").textContent = `${aktif} trade plan${aktif === 1 ? "" : "s"} active right now`;
